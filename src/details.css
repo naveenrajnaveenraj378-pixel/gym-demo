@@ -1,0 +1,106 @@
+/* Angled cuts repeat the silhouette of the Forge mark. */
+.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:.15em;
+}
+.logo svg {
+  height:1em;
+  width:1.06em;
+  margin-right:.12em;
+  color:var(--color-accent);
+}
+.eyebrow::before, #services h2::before {
+  width:26px;
+  height:12px;
+  margin-left:2px;
+  transform:skew(-18deg);
+  background:repeating-linear-gradient(90deg,var(--color-accent) 0 6px,transparent 6px 10px);
+}
+.strip { border-top:1px solid #ffffff38 }
+.strip a { display:flex; align-items:center; gap:12px }
+.strip a span { display:grid; place-items:center; width:34px; height:34px; border:1px solid #ffffff70; border-radius:50%; font-size:18px }
+.desktop-nav a { position:relative; padding-block:10px }
+.desktop-nav a::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 2px;
+  height:2px;
+  background:var(--color-accent);
+  transform-origin:left;
+  transform:scaleX(0);
+}
+.desktop-nav a:is(:hover,:focus-visible)::after { transform:scaleX(1) }
+.numbers dl>div { padding-left:16px; border-left:2px solid var(--color-action) }
+.service dt { display:flex; gap:14px; align-items:center; align-self:start }
+.service svg { width:28px; flex:none; color:var(--color-accent) }
+.edge li span,details[open] summary::after { color:var(--color-accent) }
+.training-band {
+  overflow:clip;
+  background:#121314;
+  border-block:1px solid var(--color-line);
+  padding-block:clamp(16px,2.4vw,38px);
+}
+.training-band div {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:400 min(6.7vw,112px)/1.15 var(--font-display);
+  text-transform:uppercase;
+  letter-spacing:-.01em;
+}
+.training-band span { display:flex; align-items:center }
+.training-band span + span::before {
+  content:"";
+  width:.13em;
+  height:.54em;
+  margin-inline:.48em;
+  background:var(--color-accent);
+  transform:skew(-18deg);
+}
+@supports (-webkit-text-stroke: 1px white) {
+  .training-band span:nth-child(even) {
+    color:transparent;
+    -webkit-text-stroke:clamp(1px,.09vw,1.6px) #bbc1c4;
+  }
+}
+@media (max-width:767px) {
+  header .logo { font-size:clamp(19px,6vw,28px) }
+  .numbers dl>div { padding-left:10px }
+  .service dt { gap:10px }
+  .service svg { width:22px }
+  .training-band div { font-size:7.7vw }
+  .training-band span + span::before { margin-inline:.31em }
+}
+@media (max-width:360px) {
+  header .logo { font-size:18px }
+  .numbers dl { column-gap:8px }
+  .numbers dt { font-size:13px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .desktop-nav a::after, .btn .arrow, .strip a span, .service svg { transition:transform .22s ease-out }
+  .btn:hover .arrow { transform:translate(2px,-2px) }
+  .strip a:hover span { transform:translateY(4px) }
+  .service:hover svg { transform:scale(1.12) }
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      content:"";
+      position:fixed;
+      inset:0 0 auto;
+      height:3px;
+      background:var(--color-accent);
+      z-index:10;
+      pointer-events:none;
+      transform-origin:left;
+      animation:reading-progress linear both;
+      animation-timeline:scroll(root);
+    }
+    .training-band div {
+      animation:drift linear both;
+      animation-timeline:view();
+    }
+  }
+}
+@keyframes reading-progress { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+@keyframes drift { from { transform:translateX(4%) } to { transform:translateX(-4%) } }
+

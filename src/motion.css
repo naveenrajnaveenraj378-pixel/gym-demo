@@ -1,0 +1,64 @@
+@keyframes hero-arrival {
+  from { opacity: 0; scale: 1.1 }
+  to { opacity: 1; scale: 1 }
+}
+
+@keyframes image-arrival {
+  from { transform: scale(.84) }
+  to { transform: scale(1) }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The photo stays on the page plane. Copy travels at 45% of scroll speed
+     until the next section covers it. Keep the floating chat outside this clip. */
+  .hero { overflow: clip }
+  .hero header {
+    position: sticky;
+    top: 0;
+    transition: transform .65s cubic-bezier(.22,.68,.25,1), opacity .55s;
+  }
+  .hero.past-top header:not(:has(:focus-visible, [aria-expanded="true"])) {
+    transform: translateY(-150px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .intro, .strip {
+    translate: 0 var(--hero-offset, 0px);
+    transform-origin: left center;
+    animation: hero-arrival .85s cubic-bezier(.22,.68,.25,1);
+  }
+
+  /* Reveal each section together. The outer section stays in normal flow so
+     anchor targets and intersection measurements never shift. */
+  main > section:not(.hero) > *, footer > .wrap {
+    transition: translate .78s cubic-bezier(.17,.69,.26,1),
+                opacity .78s cubic-bezier(.17,.69,.26,1);
+  }
+  main > section.awaiting-entry:not(:focus-within) > *,
+  footer.awaiting-entry:not(:focus-within) > .wrap {
+    opacity: 0;
+    translate: 0 32px;
+    transition: none;
+  }
+  main > section:focus-within > *, footer:focus-within > .wrap {
+    transition: none;
+  }
+
+  /* Keep the requested photo growth without rotating rectangular frames.
+     On older engines the section reveal alone remains active. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 45%) {
+    .photo {
+      animation: image-arrival auto cubic-bezier(.22,.55,.32,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    .bells, .track { animation-range: entry 6% cover 48% }
+    .weights, .floor { animation-range: entry 0% cover 50% }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo:hover img { scale: none }
+  .whatsapp:hover { transform: none }
+}
+
